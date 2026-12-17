@@ -11,4 +11,10 @@ column that holds the URLs (a column with "url" in its name) and the `label`
 column (0 = legitimate, 1 = phishing) by itself.
 
 If the notebook cannot find these columns, it stops and prints the column
-names it found. Send me that message and I will adjust the code.
+names it found. If that happens, I check those names and update the
+`load_labelled_csv` function in `analysis/url_tools.py` to match them.
+
+**Why this file is not on GitHub:** GitHub's secret scanning found text that
+looks like leaked Amazon AWS access keys inside two URLs in this dataset, so I
+keep it out of the repository (it is listed in `.gitignore`). Download it
+yourself from the link above.

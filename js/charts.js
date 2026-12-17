@@ -201,7 +201,7 @@
     },
   };
 
-  // These settings are shared by every chart: thin bars with rounded ends,
+  // I share these settings across every chart: thin bars with rounded ends,
   // a light grid, a tooltip on hover, and room for the value labels.
   function baseOptions(opts) {
     const horizontal = opts.horizontal;

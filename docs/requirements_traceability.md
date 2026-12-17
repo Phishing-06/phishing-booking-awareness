@@ -5,7 +5,7 @@ code that meets it, and to the evidence that shows it works. The requirements
 come from my project definition form (objectives and deliverable) and from the
 module brief.
 
-Last updated: 16 December 2026 (prototype version 0.4).
+Last updated: 17 December 2026 (prototype version 0.4).
 
 ## Objectives and their requirements
 
@@ -31,13 +31,12 @@ Status key: **Met** = done and working. **Partly met** = started, more work plan
 | R6 | Optional: a URL checker that points out suspicious signs | Form, Objective 3 | URL Checker page (`checker.html`); `js/checker.js` with 10 checks based on the analysis results | Fake and real links handled correctly; typed code never runs; nothing sent anywhere. Tests FT17–FT28 | Met |
 | R7 | Make the website easy to use, and test it with users | Form, Objective 4 | Mobile-friendly layout, mobile menu, skip link, screen-reader labels, plain-English text | Tests FT07, FT08, FT29, FT30; manual rounds 5 (phone), 6 (offline) and 7 (keyboard only) all passed. **User testing with a questionnaire is planned for February 2027** | Partly met |
 | R8 | Compare the findings with existing research | Form, Objective 4 | Data & Findings page, "How my results compare with existing research"; `notebooks/04_feature_analysis.ipynb`, section 7 | Comparison with Vrbančič, Fister and Podgorelec (2020): both show longer URLs and more hyphens in phishing. Test FT14 | Met |
-| R9 | Share the code through an online repository such as GitHub | Brief, submission | GitHub repository and GitHub Pages link | Planned before the next supervisor meeting | Not yet |
+| R9 | Share the code through an online repository such as GitHub | Brief, submission | Repository: https://github.com/Phishing-06/phishing-booking-awareness ; live website: https://phishing-06.github.io/phishing-booking-awareness/ | Uploaded on 17 December 2026; site tested on a real phone (manual Round 9) | Met |
 | R10 | Clear documentation, so an assessor can find their way around the code | Brief, Criterion 3 | `README.md` (folder map), `docs/PROTOTYPE_GUIDE.md`, `RUN_GUIDE.md`, `data/raw/SOURCES.md`, this file, first-person comments in every code file | `docs/PROTOTYPE_GUIDE.md` (version 0.4) explains every page, file, function and design decision | Met |
-| R11 | A working deliverable that can be demonstrated live | Brief, viva | The whole website; opens by double-clicking `index.html` and works offline; `run_all.bat` re-runs the analysis | 31 of 31 automated tests and 46 of 46 manual checks passed (`testing/functional_test_results.md`, `testing/manual_test_results.md`) | Met |
+| R11 | A working deliverable that can be demonstrated live | Brief, viva | The whole website, online at https://phishing-06.github.io/phishing-booking-awareness/ and also by double-clicking `index.html` (works offline); `run_all.bat` re-runs the analysis | 31 of 31 automated tests and 52 of 52 manual checks passed (`testing/functional_test_results.md`, `testing/manual_test_results.md`) | Met |
 | R12 | Evidence that the objectives were met, with requirements mapped to what was built | Brief, Criterion 3 | This document; `testing/functional_test_results.md` | This table | Met |
 
 ## Summary
 
-- **Met:** 10 of 12 requirements (R1–R6, R8, R10, R11, R12).
-- **Partly met:** R7 (user testing is planned for February).
-- **Not yet:** R9 (GitHub), planned as the last step before the supervisor meeting.
+- **Met:** 11 of 12 requirements (R1–R6, R8–R12).
+- **Partly met:** R7 (the website is tested for ease of use on laptop, phone, offline and keyboard; user testing with a questionnaire is planned for February 2027).

@@ -164,7 +164,7 @@ button:focus-visible {
   color: #fff;
 }
 
-/* main.js adds this class to the link for the page the user is on */
+/* My main.js adds this class to the link for the page the user is on */
 .site-nav a.active {
   background-color: #fff;
   color: var(--colour-navy);
@@ -487,7 +487,7 @@ tr:nth-child(even) td {
     width: 100%;
   }
 
-  /* main.js adds the "open" class when the menu button is pressed */
+  /* My main.js adds the "open" class when the menu button is pressed */
   .site-nav.open {
     display: block;
   }
@@ -548,7 +548,7 @@ tr:nth-child(even) td {
   color: var(--colour-muted);
 }
 
-/* Each chart sits in a white card with its caption and key message */
+/* I put each chart in a white card with its caption and key message */
 .chart-card {
   background-color: var(--colour-surface);
   border: 1px solid var(--colour-border);
@@ -557,7 +557,7 @@ tr:nth-child(even) td {
   box-shadow: var(--shadow);
 }
 
-/* Chart.js needs a box with a fixed height to draw into */
+/* I give each chart a box with a fixed height, because Chart.js needs one to draw into */
 .chart-box { position: relative; height: 320px; }
 .chart-box.short { height: 260px; }
 .chart-box.tall { height: 420px; }

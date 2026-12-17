@@ -1,4 +1,4 @@
-// This file is made by notebooks/05_export_for_website.ipynb. Do not edit it by hand.
+// My notebook 05_export_for_website.ipynb makes this file, so I never edit it by hand.
 window.WEBSITE_DATA = {
   "generated": "2026-12-17",
   "note": "Snapshot of public phishing lists downloaded on 16 December 2026.",

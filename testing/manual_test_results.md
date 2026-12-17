@@ -1,9 +1,9 @@
 # Manual test results
 
-Date: 16 December 2026  
+Date: 16–17 December 2026  
 Tester: the student (project author)  
-Computer: Windows laptop; Google Chrome and Microsoft Edge  
-**Result: 46 of 46 checks passed. 1 check (real phone) is planned once the site is online.**
+Devices: Windows laptop (Google Chrome and Microsoft Edge); a real smartphone using the online site  
+**Result: 52 of 52 checks passed.**
 
 These tests check what automated tests cannot judge: how the website looks and
 behaves for a real person, in real browsers, on a phone-size screen, without
@@ -100,7 +100,12 @@ internet and without a mouse. The automated tests are in
 
 | ID | Test | Expected result | Result |
 |---|---|---|---|
-| M9.1 | Open the GitHub Pages link on a real phone | Pages, menu, charts and URL Checker all work | Planned (after upload) |
+| M9.1 | Home page on a real phone (https://phishing-06.github.io/phishing-booking-awareness/) | Fits the screen; number boxes stacked | Pass |
+| M9.2 | Menu on a real phone | Menu opens; links work | Pass |
+| M9.3 | Charts on a real phone | All 7 appear; tapping a bar shows its value; Figure 5 buttons and tables work | Pass |
+| M9.4 | URL Checker on a real phone | Example button and a pasted link both give a readable result | Pass |
+| M9.5 | Other pages on a real phone | All open and are easy to read | Pass |
+| M9.6 | Sharing the link | Opens on another person's phone | Pass |
 
 ## Problems found and fixed during testing
 
@@ -112,5 +117,6 @@ internet and without a mouse. The automated tests are in
 | `run_all` failed when run with a Python that had no notebook engine ("No module named ipykernel_launcher") | Round 8 | `run_all.py` now installs any missing libraries itself |
 | `run_all` printed confusing technical warnings | Round 8 | Harmless warnings are now hidden |
 | Automated test FT12 could pass even if the chart did not switch | Review of the automated tests | Test now checks the actual chart values |
+| GitHub blocked the upload: the legitimate dataset contains text that looks like leaked Amazon AWS keys inside two URLs | Uploading to GitHub | Left the dataset out of the repository (`.gitignore`) and added a download link and explanation |
 
 The analysis gave exactly the same results when it was re-run, which shows it is reproducible.

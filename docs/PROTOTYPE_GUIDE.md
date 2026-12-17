@@ -1,6 +1,6 @@
 # Prototype Guide: Booking Phishing Awareness Website
 
-Version 0.4 · 16 December 2026
+Version 0.4 · 17 December 2026
 
 This guide explains what the prototype is, how to open it, how every part of the
 code works, and what is still left to do. It is written so that anyone, including
@@ -26,6 +26,7 @@ any data from visitors.
 
 ## 2. How to open it
 
+- **Online:** https://phishing-06.github.io/phishing-booking-awareness/ (code: https://github.com/Phishing-06/phishing-booking-awareness)
 - **Website:** double-click `index.html`. It opens in your browser. Everything
   works without internet, including the charts. Only the fonts need internet;
   without it, standard fonts are used instead.
@@ -99,7 +100,7 @@ APWG figures stored with their sources in `data/external/`.
 |---|---|---|
 | Phishing.Database (GitHub) | 789,054 active phishing links | Phishing |
 | OpenPhish public feed | The latest 300 phishing URLs | Phishing |
-| Dam and Tran (2025), version 2 | 100,000 legitimate and 16,600 phishing URLs | Both |
+| Dam and Tran (2025), version 2 | 100,000 legitimate and 16,600 phishing URLs (not on GitHub: it contains leaked AWS keys inside two URLs; download from Mendeley) | Both |
 | Vrbančič, Fister and Podgorelec (2020) | Published measurements only, used for comparison | Comparison |
 | APWG Phishing Activity Trends Reports | Quarterly phishing totals, Q1 2023 to Q2 2026 | Trend chart |
 
@@ -215,15 +216,14 @@ a link is safe.
 **Done:** data downloaded, inspected, cleaned and analysed; 7 charts; all pages
 with real content; URL Checker; comparison with research; requirements
 traceability (`docs/requirements_traceability.md`); 31 automated tests passed
-(`testing/functional_test_results.md`); 46 manual checks passed
-(`testing/manual_test_results.md`).
+(`testing/functional_test_results.md`); 52 manual checks passed, including a
+real phone (`testing/manual_test_results.md`); code on GitHub and the website
+online through GitHub Pages.
 
 **Left:**
 
 | Task | When |
 |---|---|
-| Upload to GitHub and turn on GitHub Pages | Before the next supervisor meeting |
-| Test on a real phone once the site is online | Before the next supervisor meeting |
 | Requirements and design write-up with diagrams and screenshots | 10 January 2027 |
 | Feedback questionnaire, ethical approval and user testing | February 2027 |
 | Changes based on user feedback | March 2027 |

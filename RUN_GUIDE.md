@@ -1,6 +1,6 @@
 # How to run the data analysis
 
-Do these steps in order. After each step, send the results to Claude before moving on.
+I run these steps in order. Each step saves its results, which the next step uses.
 
 ## What is already done for you
 
@@ -20,7 +20,7 @@ Download the **legitimate URLs** (Dam and Tran, 2025) and put the CSV file in `d
 4. When it says **"All steps finished"**, press any key to close it.
 5. Open `index.html` to see the website, or open any notebook in VS Code to see its tables.
 
-If something fails, the window says which notebook failed. Open that notebook in VS Code to see the error, and send a screenshot to Claude.
+If something fails, the window says which notebook failed. Open that notebook in VS Code to see which cell failed and what the error says.
 
 ## The manual way (VS Code)
 
@@ -39,7 +39,7 @@ If something fails, the window says which notebook failed. Open that notebook in
 
 Open each notebook in VS Code and click **Run All** at the top. If VS Code asks you to pick a kernel, choose the Python version you installed.
 
-| Step | Notebook | What it does | Send Claude |
+| Step | Notebook | What it does | What to check |
 |---|---|---|---|
 | 3 | `01_inspect_data.ipynb` | Counts rows and checks for problems (optional) | The problem tables |
 | 4 | `02_clean_data.ipynb` | Removes empty, broken and duplicate URLs, and saves clean data | The cleaning log |

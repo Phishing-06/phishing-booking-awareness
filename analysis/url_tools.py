@@ -49,8 +49,8 @@ BOOKING_BRANDS = {
     "Hostelworld": r"h[o0]stelw[o0]rld",
 }
 
-# The real domains of the brands. If a URL mentions a brand but its real
-# registered domain is NOT one of these, it is pretending to be that brand.
+# I list the real domains of the brands. If a URL mentions a brand but its
+# real registered domain is NOT one of these, I treat it as pretending to be that brand.
 OFFICIAL_DOMAINS = {
     "Booking.com": {"booking.com"},
     "Airbnb": {"airbnb.com", "airbnb.co.uk", "airbnb.ca", "airbnb.com.au"},
@@ -125,7 +125,7 @@ def normalise_url(url):
 
 
 def has_scheme(url):
-    """True if the URL starts with something like http:// or https://."""
+    """I return True if the URL starts with something like http:// or https://."""
     return re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", url) is not None
 
 
@@ -155,7 +155,7 @@ def is_usable_url(url):
 
 
 def is_ip(host):
-    """True if the host is an IP address (for example 192.168.0.1)
+    """I return True if the host is an IP address (for example 192.168.0.1)
     instead of a name."""
     try:
         ipaddress.ip_address(host.strip("[]"))

@@ -16,7 +16,7 @@
   // Settings (the same lists I used in the Python analysis)
   // ---------------------------------------------------------------------------
 
-  // Booking brands, with patterns that also catch tricks such as "b00king".
+  // I list the booking brands, with patterns that also catch tricks such as "b00king".
   const BRANDS = [
     { name: "Booking.com", pattern: /b[o0]{2}k[i1l]ng/, official: ["booking.com"] },
     { name: "Airbnb", pattern: /a[i1l]rbn[b8]/, official: ["airbnb.com", "airbnb.co.uk", "airbnb.ca", "airbnb.com.au"] },
@@ -29,15 +29,15 @@
     { name: "Hostelworld", pattern: /h[o0]stelw[o0]rld/, official: ["hostelworld.com"] },
   ];
 
-  // Suspicious words (the "booking" word is left out because the brand check covers it).
+  // I look for these suspicious words. I leave out "booking", because my brand check covers it.
   const KEYWORDS = ["login", "signin", "verify", "verification", "secure", "account", "update",
     "confirm", "payment", "password", "billing", "invoice", "wallet", "unlock", "reservation", "support", "bank"];
 
-  // Domain endings that were common in phishing but not in my legitimate data.
+  // I flag these domain endings, because they were common in my phishing data but not in my legitimate data.
   const RISKY_ENDINGS = ["xyz", "top", "live", "homes", "online", "buzz", "cloud", "cc", "info", "icu", "click"];
 
-  // Two-part endings, so that for example "hotel.co.uk" gives the domain
-  // "hotel.co.uk" and not "co.uk". This is a short list; the Python analysis
+  // I list two-part endings, so that for example "hotel.co.uk" gives the domain
+  // "hotel.co.uk" and not "co.uk". I keep this list short; my Python analysis
   // uses the full Public Suffix List, which is too large for a web page.
   const TWO_PART_ENDINGS = ["co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "co.nz", "co.in",
     "com.br", "com.tn", "com.tr", "com.mx", "co.jp", "com.cn", "com.pk", "co.za"];

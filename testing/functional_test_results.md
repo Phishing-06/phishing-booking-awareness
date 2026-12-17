@@ -1,6 +1,6 @@
 # Functional test results
 
-Date: 16 December 2026  
+Date: 17 December 2026  
 Tool: automated tests with Playwright (Chromium), run by `testing/run_functional_tests.py`  
 Screen sizes: laptop 1280×900 px and phone 390×844 px  
 **Result: 31 of 31 tests passed.**

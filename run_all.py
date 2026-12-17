@@ -76,7 +76,7 @@ for title, name in NOTEBOOKS:
         nbformat.write(notebook, path)
         print("FAILED")
         print("\nThe error was:\n", str(error)[-1500:])
-        print(f"\nOpen {name} in VS Code to see which cell failed, and send a screenshot to Claude.")
+        print(f"\nOpen {name} in VS Code to see which cell failed and what the error says.")
         sys.exit(1)
     nbformat.write(notebook, path)
     print(f"done ({time.time() - start:.0f} seconds)")

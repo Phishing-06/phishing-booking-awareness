@@ -74,7 +74,7 @@ with sync_playwright() as p:
     record("FT04", "All pages", "The footer shows the current year",
            f"Footer shows {date.today().year}", all(v[3] for v in errors_per_page.values()))
 
-    # Every link inside the site points to a file that exists.
+    # I check that every link inside the site points to a file that exists.
     broken = []
     page = browser.new_page(viewport=DESKTOP)
     for name in PAGES:
@@ -87,7 +87,7 @@ with sync_playwright() as p:
     record("FT05", "All pages", "Every internal link opens an existing page",
            "No broken links", not broken, "; ".join(broken))
 
-    # The chart library is a local copy, so charts work without internet.
+    # I check that the chart library is a local copy, so the charts work without internet.
     page.goto(url_of("data.html"))
     scripts = page.eval_on_selector_all("script[src]", "els => els.map(e => e.getAttribute('src'))")
     record("FT06", "All pages", "Charts and scripts load from the project folder, not the internet",
