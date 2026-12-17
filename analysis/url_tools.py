@@ -3,8 +3,8 @@ url_tools.py
 
 I keep all my reusable functions for loading, cleaning and measuring URLs in
 this one file. The notebooks import these functions, so the same rules are used
-everywhere. Later, I will copy the same rules into JavaScript for the URL
-Checker on the website, so the checker matches my analysis.
+everywhere. If I add the optional URL Checker back later, it uses the same
+rules in JavaScript (see extras/url-checker/), so it matches my analysis.
 """
 
 import re

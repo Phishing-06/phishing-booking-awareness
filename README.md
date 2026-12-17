@@ -5,7 +5,7 @@ This is my final-year individual project: a cybersecurity research and awareness
 **Live website:** https://phishing-06.github.io/phishing-booking-awareness/  
 **Code repository:** https://github.com/Phishing-06/phishing-booking-awareness
 
-## Current status: prototype v0.4 (17 December 2026)
+## Current status: prototype v0.5 (17 December 2026)
 
 The website now shows real results from my analysis of 904,205 cleaned URLs. The charts, tables and headline numbers are read from `data/results/website_data.js`, which my analysis notebooks create.
 
@@ -16,12 +16,13 @@ The website now shows real results from my analysis of 904,205 cleaned URLs. The
 | Scam Examples | `examples.html` | Case studies, five tricks found in the data, real defanged links |
 | URL Analysis | `url-analysis.html` | Warning signs explained, real results table |
 | Safety Tips | `safety.html` | Done (prototype) |
-| URL Checker | `checker.html` | Working: checks a link for 10 warning signs based on my analysis |
 | About | `about.html` | Methodology, timeline, references |
+
+**URL Checker:** removed from the website for now, as agreed with my supervisor (17 December 2026). It is optional in my definition form, so I will only add it back at the end if needed. Its code is kept in `extras/url-checker/`.
 
 ## Testing
 
-`testing/run_functional_tests.py` tests every page and feature automatically on a laptop-size and a phone-size screen. The latest results are in `testing/functional_test_results.md` (31 of 31 passed, last run on 17 December 2026). `testing/manual_test_results.md` records 52 manual checks in real browsers, on a phone-size screen, on a real phone, offline and by keyboard (all passed), and the problems found and fixed.
+`testing/run_functional_tests.py` tests every page and feature automatically on a laptop-size and a phone-size screen. The latest results are in `testing/functional_test_results.md` (19 of 19 passed, last run on 17 December 2026). `testing/manual_test_results.md` records 52 manual checks in real browsers, on a phone-size screen, on a real phone, offline and by keyboard (all passed), and the problems found and fixed.
 
 ## How to run it
 
@@ -44,13 +45,13 @@ index.html, data.html, ...   one HTML file per page
 css/style.css                my single shared stylesheet
 js/main.js                   navigation and shared scripts
 js/charts.js                 draws the charts and fills in the results
-js/checker.js                the URL Checker rules (they match analysis/url_tools.py)
 js/vendor/                   Chart.js chart library (local copy, MIT licence)
 assets/                      images (to be added)
 analysis/                    Python functions for the data analysis
 notebooks/                   Jupyter notebooks, one per analysis step
 data/                        raw data, clean data and results
 data/external/               published APWG quarterly figures (with sources) for the trend chart
+extras/url-checker/          the optional URL Checker, parked for now (not part of the website)
 testing/                     automated functional tests, their results and a manual checklist
 docs/                        Prototype Guide and requirements traceability (requirement → feature → evidence)
 ```

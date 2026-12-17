@@ -1,6 +1,6 @@
 # Prototype Guide: Booking Phishing Awareness Website
 
-Version 0.4 · 17 December 2026
+Version 0.5 · 17 December 2026
 
 This guide explains what the prototype is, how to open it, how every part of the
 code works, and what is still left to do. It is written so that anyone, including
@@ -16,8 +16,11 @@ services such as Booking.com and Airbnb. It has two parts:
 1. **A data analysis in Python.** It downloads real phishing and legitimate URLs,
    cleans them, measures their features and compares the groups.
 2. **A static website** (HTML, CSS and JavaScript). It shows the results with
-   charts and tables, explains common scams, gives safety advice and includes a
-   working URL Checker.
+   charts and tables, explains common scams and gives safety advice.
+
+The optional URL Checker was removed from the website for now, as agreed with
+my supervisor on 17 December 2026. Its code is kept in `extras/url-checker/`
+so I can add it back at the end if needed.
 
 The website has no server, no database and no login. It never collects or sends
 any data from visitors.
@@ -40,11 +43,10 @@ any data from visitors.
 
 ```
 phishing-booking-awareness/
-├── index.html ... about.html   The 7 website pages
+├── index.html ... about.html   The 6 website pages
 ├── css/style.css               All the styling (14 numbered sections)
 ├── js/main.js                  Menu, active page highlight, footer year
 ├── js/charts.js                Draws the charts and fills in the results
-├── js/checker.js               The URL Checker rules
 ├── js/vendor/                  Chart.js chart library (local copy, MIT licence)
 ├── analysis/url_tools.py       Python functions for cleaning and measuring URLs
 ├── notebooks/                  5 Jupyter notebooks, one per analysis step
@@ -52,6 +54,7 @@ phishing-booking-awareness/
 ├── data/clean/                 Clean data and cleaning log (made by notebook 02)
 ├── data/results/               Result tables and website_data.js (made by notebooks 03–05)
 ├── data/external/              Published APWG quarterly figures for the trend chart
+├── extras/url-checker/         Optional URL Checker, parked (not on the website)
 ├── testing/                    Automated tests, results and a manual checklist
 ├── docs/                       This guide and the requirements traceability table
 ├── run_all.bat / run_all.py    Runs the whole analysis with one double-click
@@ -70,7 +73,6 @@ phishing-booking-awareness/
 | Scam Examples | `examples.html` | Four documented campaigns from security research; five tricks found in the data; 15 real phishing links, defanged so they cannot be clicked |
 | URL Analysis | `url-analysis.html` | How a link is built, a colour-coded example, the warning signs to look for, and a results table from the data |
 | Safety Tips | `safety.html` | Six tips for customers and three for businesses |
-| URL Checker | `checker.html` | Paste a link to see its real domain and any warning signs; three example buttons; a table explaining each check |
 | About | `about.html` | Method, timeline and key references |
 
 **On every page:** the same header and menu, a highlight on the current page, a
@@ -145,12 +147,12 @@ skip link, header and menu, main content, footer, then the scripts.
 | 6. Placeholders | Dashed boxes and status labels (kept for future sections) |
 | 7. Tables | Navy header rows, light stripes, sideways scrolling on phones |
 | 8. URL anatomy | The colour-coded example link on the URL Analysis page |
-| 9. Forms | The URL Checker text box and button |
+| 9. Forms | Text box and button styles (used by the parked URL Checker) |
 | 10. Notices and references | Cream notice boxes and the reference list |
 | 11. Footer | The navy footer |
 | 12. Responsive design | Mobile menu and smaller headings below 820 px |
 | 13. Data and charts | Number tiles, chart boxes, group buttons and "show the numbers" tables |
-| 14. URL Checker result | The result box and the High / Medium / Low labels |
+| 14. URL Checker result | Result box styles (used by the parked URL Checker) |
 
 **JavaScript:**
 
@@ -158,11 +160,10 @@ skip link, header and menu, main content, footer, then the scripts.
 |---|---|---|
 | `main.js` | `setUpMobileMenu`, `highlightCurrentPage`, `showCurrentYear` | Mobile menu, active page highlight, footer year |
 | `charts.js` | `fillStats`, `fillTable`, `addTableToggle`, `baseOptions`, a value-label plugin, one block per figure | Fills in headline numbers and tables, and draws the 7 charts with Chart.js |
-| `checker.js` | `parse`, `registeredDomain`, `check`, `verdict`, `show`, `escapeHtml` | Reads the link, finds its real domain, runs 10 checks, gives a verdict and shows it safely |
 
-### 5.5 How the URL Checker decides
+### 5.5 The parked URL Checker (if added back)
 
-Each check matches a pattern found in the analysis. High = 3 points, Medium = 2,
+This is how the checker in `extras/url-checker/` works. Each check matches a pattern found in the analysis. High = 3 points, Medium = 2,
 Low = 1. A total of 5 or more gives "Many warning signs"; 2 to 4 gives "Some
 warning signs"; 0 or 1 gives "No common warning signs found". It **never** says
 a link is safe.
@@ -192,7 +193,7 @@ a link is safe.
 | One fixed colour per group on every chart | Blue = legitimate, orange = all phishing, green = booking phishing. The colours were checked for colour blindness, and every value is also printed as text |
 | Public Suffix List bundled, not downloaded | Results stay the same every time the analysis is run |
 | Phishing links defanged | Visitors cannot click a real phishing link by mistake |
-| URL Checker runs only in the browser | The link the user types is never sent anywhere (privacy) |
+| URL Checker removed for now | Agreed with my supervisor: it is optional, so the focus stays on the data analysis and awareness content |
 | Published APWG figures for the trend chart | The phishing lists have no dates, so trends over time cannot come from my own data |
 
 ---
@@ -206,16 +207,15 @@ a link is safe.
 - Some matches use the ordinary word "booking" rather than copying Booking.com directly.
 - The legitimate data contains almost no real booking-site links.
 - The phishing lists have no dates, so the trend chart uses APWG figures.
-- The URL Checker uses simple rules and a short list of two-part endings; a well-made fake link can show no warning signs.
-- The header and footer are repeated in every HTML file; a change to the menu must be made in all seven files.
+- The header and footer are repeated in every HTML file; a change to the menu must be made in all six files.
 
 ---
 
 ## 8. What is done and what is left
 
 **Done:** data downloaded, inspected, cleaned and analysed; 7 charts; all pages
-with real content; URL Checker; comparison with research; requirements
-traceability (`docs/requirements_traceability.md`); 31 automated tests passed
+with real content; comparison with research; requirements
+traceability (`docs/requirements_traceability.md`); 19 automated tests passed
 (`testing/functional_test_results.md`); 52 manual checks passed, including a
 real phone (`testing/manual_test_results.md`); code on GitHub and the website
 online through GitHub Pages.
@@ -227,6 +227,7 @@ online through GitHub Pages.
 | Requirements and design write-up with diagrams and screenshots | 10 January 2027 |
 | Feedback questionnaire, ethical approval and user testing | February 2027 |
 | Changes based on user feedback | March 2027 |
+| Optional URL Checker, only if needed (code ready in `extras/url-checker/`) | March 2027 |
 
 ---
 
@@ -239,7 +240,7 @@ From my analysis notebooks. Notebook 05 saves the results as `website_data.js`, 
 In notebook 02: I removed empty lines, entries that were not http or https web addresses, duplicates, and any URL found in both groups. The cleaning log records how many rows each step removed.
 
 **How do you find the "real domain" of a link?**
-The real (registered) domain is the part just before the ending, such as `booking.com`. In Python I use the Public Suffix List (tldextract), so endings like `.co.uk` are handled. In the checker I use a shorter list of two-part endings to keep the page small.
+The real (registered) domain is the part just before the ending, such as `booking.com`. In Python I use the Public Suffix List (tldextract), so endings like `.co.uk` are handled. 
 
 **Why did you not simply trust HTTPS?**
 My data shows 77% of phishing URLs use HTTPS, so the padlock only shows the connection is encrypted, not that the site is genuine.
@@ -248,7 +249,7 @@ My data shows 77% of phishing URLs use HTTPS, so the padlock only shows the conn
 It comes from the dataset, which lists many older `http://` addresses. I treat it as a limitation and do not claim phishing uses HTTPS more than real websites.
 
 **How did you check your results?**
-I compared them with Vrbančič et al. (2020): both show phishing URLs are longer and use more hyphens. I also ran 31 automated tests on the website.
+I compared them with Vrbančič et al. (2020): both show phishing URLs are longer and use more hyphens. I also ran 19 automated tests on the website.
 
-**How does the URL Checker keep users safe?**
-It runs only in the browser and sends nothing anywhere, it shows typed text as text so no code can run, and it never says a link is definitely safe.
+**Why is there no URL Checker?**
+It was optional in my definition form. My supervisor and I agreed to remove it for now and keep the focus on the analysis and awareness content. The code is ready in `extras/url-checker/` if it is needed at the end.

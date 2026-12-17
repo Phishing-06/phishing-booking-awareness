@@ -3,8 +3,8 @@ run_functional_tests.py
 
 I wrote this script to test every page and feature of my website
 automatically. It opens each page in a real browser engine (Chromium,
-through the Playwright library), clicks the buttons, types into the URL
-Checker and checks the results. It then writes a test table to
+through the Playwright library), clicks the buttons and checks the
+results. It then writes a test table to
 functional_test_results.md.
 
 How to run it (optional, it is not needed to use the website):
@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "data.html", "examples.html", "url-analysis.html",
-         "safety.html", "checker.html", "about.html"]
+         "safety.html", "about.html"]
 DESKTOP = {"width": 1280, "height": 900}
 PHONE = {"width": 390, "height": 844}
 
@@ -62,7 +62,7 @@ with sync_playwright() as p:
         errors_per_page[name] = (errors, active_ok, h1_count, year_ok)
         page.close()
 
-    record("FT01", "All pages", "Each of the 7 pages opens without JavaScript errors",
+    record("FT01", "All pages", "Each of the 6 pages opens without JavaScript errors",
            "No errors on any page",
            all(not v[0] for v in errors_per_page.values()),
            "; ".join(f"{k}: {v[0]}" for k, v in errors_per_page.items() if v[0]))
@@ -192,80 +192,6 @@ with sync_playwright() as p:
     page.close()
 
     # ------------------------------------------------------------------
-    # URL Checker
-    # ------------------------------------------------------------------
-    page = browser.new_page(viewport=DESKTOP)
-    outside_requests = []
-    page.on("request", lambda r: outside_requests.append(r.url)
-            if r.url.startswith("http") and "fonts.g" not in r.url else None)
-    page.goto(url_of("checker.html"))
-
-    def check(text):
-        page.fill("#url-input", text)
-        page.click("#checker-form button[type=submit]")
-        page.wait_for_timeout(150)
-        return page.locator("#checker-result").inner_text()
-
-    def levels():
-        return page.locator("#checker-result .sign-level").all_inner_texts()
-
-    out = check("https://booking.com-guest-confirm.example-stay.xyz/reservation/login")
-    record("FT17", "URL Checker", "A fake booking link is flagged",
-           "Verdict 'Many warning signs'; brand-on-wrong-domain sign; real domain example-stay.xyz",
-           "Many warning signs" in out and "does not own" in out and "example-stay.xyz" in out)
-
-    out = check("https://www.booking.com/hotel/gb/example-hotel.html")
-    record("FT18", "URL Checker", "A genuine Booking.com link shows no warning signs",
-           "'No common warning signs'; real domain booking.com; never says 'safe' for certain",
-           "No common warning signs" in out and "booking.com" in out and "does not prove" in out)
-
-    out = check("http://airbnb.rooms-2024-checkin.live/confirm?id=48213")
-    record("FT19", "URL Checker", "A fake Airbnb link without HTTPS is flagged",
-           "Brand, hyphen, numbers, keyword, .live ending and No HTTPS signs",
-           all(s in out for s in ["Airbnb", "Hyphen", "Numbers", "confirm", ".live", "No HTTPS"]))
-
-    out = check("")
-    record("FT20", "URL Checker", "Checking with an empty box",
-           "Asks the user to paste a link", "Please paste a link" in out)
-
-    out = check("hello world")
-    record("FT21", "URL Checker", "Checking text that is not a web address",
-           "Says it does not look like a web address", "does not look like a web address" in out)
-
-    out = check("http://192.168.10.5/booking/login")
-    record("FT22", "URL Checker", "A link that uses an IP address", "IP address sign shown (High)",
-           "IP address" in out and "HIGH" in [l.upper() for l in levels()])
-
-    out = check("https://www.booking.com@evil-site.example/login")
-    record("FT23", "URL Checker", "A link with an @ symbol", "@ symbol sign shown (High)",
-           "@ symbol" in out)
-
-    out = check("https://xn--bookng-bva.com/")
-    record("FT24", "URL Checker", "A link with lookalike letters (punycode)", "Punycode sign shown",
-           "punycode" in out.lower())
-
-    out = check("www.grand-hotel.co.uk/rooms")
-    record("FT25", "URL Checker", "Two-part endings such as .co.uk are read correctly",
-           "Real domain is grand-hotel.co.uk", "grand-hotel.co.uk" in out)
-
-    out = check('https://example.com/"><img src=x onerror="window.hacked=1">')
-    hacked = page.evaluate("window.hacked === 1")
-    record("FT26", "URL Checker", "Typed code is shown as text, not run (security)",
-           "Nothing in the typed text runs", not hacked)
-
-    page.get_by_role("button", name="Fake booking link").click()
-    page.wait_for_timeout(150)
-    filled = page.input_value("#url-input")
-    record("FT27", "URL Checker", "Example buttons fill in a link and check it",
-           "Box filled and result shown",
-           "example-stay.xyz" in filled and "Many warning signs" in page.locator("#checker-result").inner_text())
-
-    record("FT28", "URL Checker", "The checker never sends the link anywhere (privacy)",
-           "No requests to other websites while checking", not outside_requests,
-           "; ".join(outside_requests))
-    page.close()
-
-    # ------------------------------------------------------------------
     # Phone-size screen
     # ------------------------------------------------------------------
     wide_pages = []
@@ -275,8 +201,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(600)
         if page.evaluate("document.documentElement.scrollWidth") > PHONE["width"] + 1:
             wide_pages.append(name)
-    record("FT29", "Phone screen", "No page is wider than a phone screen (no sideways scrolling)",
-           "All 7 pages fit 390 px wide", not wide_pages, ", ".join(wide_pages))
+    record("FT17", "Phone screen", "No page is wider than a phone screen (no sideways scrolling)",
+           "All 6 pages fit 390 px wide", not wide_pages, ", ".join(wide_pages))
 
     page.goto(url_of("index.html"))
     nav_hidden = not page.locator("#site-nav").is_visible()
@@ -285,7 +211,7 @@ with sync_playwright() as p:
     expanded = page.get_attribute(".nav-toggle", "aria-expanded")
     page.click(".nav-toggle")
     nav_closed = not page.locator("#site-nav").is_visible()
-    record("FT30", "Phone screen", "The Menu button opens and closes the menu",
+    record("FT18", "Phone screen", "The Menu button opens and closes the menu",
            "Menu hidden, opens on tap, closes on second tap",
            nav_hidden and nav_open and expanded == "true" and nav_closed)
 
@@ -293,7 +219,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1200)
     drawn_phone = page.evaluate("""() => [...document.querySelectorAll('canvas')]
         .filter(c => Chart.getChart(c) && c.width > 0).length""")
-    record("FT31", "Phone screen", "All charts are drawn on a phone screen", "7 charts drawn",
+    record("FT19", "Phone screen", "All charts are drawn on a phone screen", "7 charts drawn",
            drawn_phone == 7, f"{drawn_phone} drawn")
     page.close()
 

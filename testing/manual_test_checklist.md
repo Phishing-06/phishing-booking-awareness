@@ -15,7 +15,6 @@ Tester: ____________  Date: ____________
 | MT05 | Charts are easy to read | Look at each chart on the Data & Findings page | No overlapping labels, all text readable | | |
 | MT06 | Chart tooltips | Move the mouse over a bar | A small box shows the exact value | | |
 | MT07 | Phone layout (browser tool) | In Chrome press F12, then Ctrl+Shift+M, pick "iPhone 12" | Menu turns into a "Menu" button; no sideways scrolling | | |
-| MT08 | Real phone | After the site is on GitHub Pages, open the link on your phone | Pages, menu, charts and URL Checker all work | | |
-| MT09 | URL Checker with a real link | Paste a genuine link from a real booking email | Shows the real domain; few or no warnings | | |
-| MT10 | Keyboard only | Use only Tab and Enter to reach and use the URL Checker | You can type a link and press Check without a mouse | | |
+| MT08 | Real phone | After the site is on GitHub Pages, open the link on your phone | Pages, menu and charts all work | | |
+| MT10 | Keyboard only | Use only Tab and Enter to move through the menu and the chart buttons | Every link and button can be reached and used without a mouse | | |
 | MT11 | Run the analysis | Double-click `run_all.bat` | Ends with "All steps finished" and 805,661 phishing / 98,544 legitimate URLs | | |

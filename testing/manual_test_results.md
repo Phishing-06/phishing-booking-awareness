@@ -10,6 +10,11 @@ behaves for a real person, in real browsers, on a phone-size screen, without
 internet and without a mouse. The automated tests are in
 `functional_test_results.md`.
 
+**Note (17 December 2026):** after these checks, the optional URL Checker was
+removed from the website, as agreed with my supervisor. The checks that used it
+(Round 4, M5.6, M6.3, M7.5 and M9.4) are kept here as a record; its code is in
+`extras/url-checker/`.
+
 ## Round 1: Opening the website and every page
 
 | ID | Test | Expected result | Result |
@@ -113,7 +118,7 @@ internet and without a mouse. The automated tests are in
 |---|---|---|
 | First letter of some chart labels was cut off ("ooking.com") | Earlier check of the charts | Added padding to the chart axes |
 | Small headings sat too close to the tables above them | Earlier check of the Data page | Added space above section headings |
-| Footer still showed "Prototype version 0.2" | Round 1 | Updated to version 0.4 |
+| Footer still showed "Prototype version 0.2" | Round 1 | Updated to version 0.4 (now 0.5) |
 | `run_all` failed when run with a Python that had no notebook engine ("No module named ipykernel_launcher") | Round 8 | `run_all.py` now installs any missing libraries itself |
 | `run_all` printed confusing technical warnings | Round 8 | Harmless warnings are now hidden |
 | Automated test FT12 could pass even if the chart did not switch | Review of the automated tests | Test now checks the actual chart values |

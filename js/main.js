@@ -1,8 +1,7 @@
 /* ==========================================================================
    main.js
    I keep the small bits of JavaScript that every page needs in this file.
-   At this prototype stage it only handles navigation. Later I plan to add
-   the chart code (January) and the optional URL checker (March).
+   It handles the menu and the footer year. My chart code is in charts.js.
    ========================================================================== */
 
 // I wait until the page has loaded before I run any code, so all the
