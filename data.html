@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  data.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Charts and analysis of phishing URLs that impersonate online booking services.">
+  <title>Data & Findings | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>Data &amp; Findings</h1>
+        <p>
+          These results come from my analysis of real phishing and legitimate URLs from public
+          datasets. I cleaned the data, measured the features of every URL, and compared three
+          groups: legitimate URLs, all phishing URLs, and phishing URLs that copy booking brands.
+        </p>
+      </div>
+
+      <!-- ===== Key numbers: charts.js fills these in from my results file ===== -->
+      <section aria-labelledby="key-heading">
+        <h2 id="key-heading">Key findings at a glance</h2>
+        <div class="stat-grid" id="key-stats" aria-live="polite"></div>
+        <p class="data-note" id="data-note"></p>
+      </section>
+
+      <section aria-labelledby="brands-heading">
+        <h2 id="brands-heading">1. Which booking brands are copied most?</h2>
+        <figure class="chart-card">
+          <div class="chart-box short"><canvas id="chart-brands" role="img" aria-label="Bar chart of phishing URLs per booking brand"></canvas></div>
+          <figcaption><strong>Figure 1:</strong> Number of phishing URLs that mention each booking brand on a domain the brand does not own.</figcaption>
+          <p class="takeaway">Booking.com and Airbnb make up about nine in ten booking-related phishing URLs. Criminals copy the biggest, most trusted names.</p>
+          <div class="table-toggle" data-table="brands"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="length-heading">
+        <h2 id="length-heading">2. Are phishing URLs longer?</h2>
+        <figure class="chart-card">
+          <div class="chart-box"><canvas id="chart-length" role="img" aria-label="Bar chart comparing URL and domain length across the three groups"></canvas></div>
+          <figcaption><strong>Figure 2:</strong> Average length of the full URL and of the domain alone, in characters.</figcaption>
+          <p class="takeaway">Phishing URLs are about three times longer than legitimate ones. The domain alone is also longer, which matters because many legitimate URLs in the data are short home page addresses.</p>
+          <div class="table-toggle" data-table="length"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="https-heading">
+        <h2 id="https-heading">3. Does the padlock (HTTPS) mean a site is safe?</h2>
+        <figure class="chart-card">
+          <div class="chart-box short"><canvas id="chart-https" role="img" aria-label="Bar chart of the share of URLs using HTTPS in each group"></canvas></div>
+          <figcaption><strong>Figure 3:</strong> Share of URLs in each group that use HTTPS.</figcaption>
+          <p class="takeaway"><strong>No.</strong> About four in five phishing URLs use HTTPS, so the padlock only means the connection is encrypted, not that the site is genuine.</p>
+          <p class="data-caution">Caution: the low figure for legitimate URLs comes from the dataset, which lists many older <code>http://</code> addresses of organisations. It does not mean that real websites avoid HTTPS.</p>
+          <div class="table-toggle" data-table="https"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="keywords-heading">
+        <h2 id="keywords-heading">4. Which suspicious words appear in phishing URLs?</h2>
+        <figure class="chart-card">
+          <div class="chart-box tall"><canvas id="chart-keywords" role="img" aria-label="Bar chart of suspicious keywords in phishing URLs"></canvas></div>
+          <figcaption><strong>Figure 4:</strong> Share of phishing URLs that contain each word. The word "booking" is left out, because it was used to find the booking group. Almost no legitimate URLs contain these words.</figcaption>
+          <p class="takeaway">"Login" is the most common word overall. Booking scams have their own words: "reservation" and "confirm" appear far more often than in other phishing, matching scams that ask guests to confirm a booking.</p>
+          <div class="table-toggle" data-table="keywords"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="tld-heading">
+        <h2 id="tld-heading">5. Which domain endings do they use?</h2>
+        <figure class="chart-card">
+          <div class="chip-row" role="group" aria-label="Choose a group">
+            <button class="chip" data-group="Legitimate">Legitimate</button>
+            <button class="chip active" data-group="All phishing">All phishing</button>
+            <button class="chip" data-group="Booking phishing">Booking phishing</button>
+          </div>
+          <div class="chart-box tall"><canvas id="chart-tlds" role="img" aria-label="Bar chart of the most common domain endings for the chosen group"></canvas></div>
+          <figcaption><strong>Figure 5:</strong> The ten most common domain endings (TLDs) in the chosen group, as a share of its URLs.</figcaption>
+          <p class="takeaway">Legitimate URLs use endings such as .org, .edu and .gov. Phishing uses many .dev, .io and .app endings, which are often free hosting platforms. Booking phishing adds endings such as .eu, .live, .xyz and .homes.</p>
+          <div class="table-toggle" data-table="tlds"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="signs-heading">
+        <h2 id="signs-heading">6. Other warning signs in the domain</h2>
+        <figure class="chart-card">
+          <div class="chart-box"><canvas id="chart-signs" role="img" aria-label="Bar chart of other warning signs across the three groups"></canvas></div>
+          <figcaption><strong>Figure 6:</strong> Share of URLs in each group with each warning sign.</figcaption>
+          <p class="takeaway">Hyphens and digits in the domain are the strongest signs: two in three booking phishing domains contain a hyphen, as in <code>reservation-2024airbnb</code>. IP addresses and the @ symbol are now rare.</p>
+          <div class="table-toggle" data-table="signs"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="trend-heading">
+        <h2 id="trend-heading">7. Is phishing going up or down?</h2>
+        <figure class="chart-card">
+          <div class="chart-box"><canvas id="chart-trend" role="img" aria-label="Line chart of phishing attacks per quarter from 2023 to 2026"></canvas></div>
+          <figcaption><strong>Figure 7:</strong> Phishing attacks recorded each quarter by the Anti-Phishing Working Group (APWG), Q1 2023 to Q2 2026. Source: APWG Phishing Activity Trends Reports.</figcaption>
+          <p class="takeaway">Phishing peaked at a record 1.62 million attacks in early 2023, then fell. Since 2024 it has stayed at around one million attacks every quarter, and it rose again in the first half of 2026. Phishing is not going away.</p>
+          <p class="data-note">Why I use published figures here: the phishing lists I analysed do not record when each link was found, so I cannot measure change over time from my own data. The APWG figures cover all phishing, not only booking scams.</p>
+          <div class="table-toggle" data-table="trend"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="compare-heading">
+        <h2 id="compare-heading">How my results compare with existing research</h2>
+        <p>I compared my results with the dataset published by Vrban&#269;i&#269;, Fister and Podgorelec (2020), which measured the same features on 88,647 websites.</p>
+        <div class="table-wrap" id="compare-table"></div>
+        <p class="takeaway">Both studies point the same way: phishing URLs are longer and use more hyphens, and the @ symbol and IP addresses are rare. My differences are larger, possibly because my data is newer (2026) and comes from different sources.</p>
+      </section>
+
+      <section aria-labelledby="sources-heading">
+        <h2 id="sources-heading">About the data</h2>
+        <h3>Sources</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Source</th><th>What I used</th><th>Group</th></tr></thead>
+            <tbody>
+              <tr><td>Phishing.Database (GitHub)</td><td>Active phishing links collected by the community</td><td>Phishing</td></tr>
+              <tr><td>OpenPhish public feed</td><td>The latest 300 phishing URLs</td><td>Phishing</td></tr>
+              <tr><td>Dam and Tran (2025), version 2</td><td>100,000 legitimate URLs and 16,600 phishing URLs</td><td>Both</td></tr>
+              <tr><td>Vrban&#269;i&#269;, Fister and Podgorelec (2020)</td><td>Published measurements, for comparison only</td><td>Comparison</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How I cleaned the data</h3>
+        <p>I removed empty lines, entries that were not real web addresses (such as <code>ftp://</code> links), duplicates, and any URL found in both groups. The table shows how many rows were left after each step.</p>
+        <div class="table-wrap" id="cleaning-table"></div>
+
+        <h3>Limitations</h3>
+        <ul class="limits">
+          <li><strong>Small booking group:</strong> only 674 phishing URLs mention a booking brand (0.08% of all phishing). This is enough to describe patterns, but not to make strong claims.</li>
+          <li><strong>Unequal groups:</strong> there are about eight times more phishing URLs than legitimate ones, so I compare percentages and averages, not totals.</li>
+          <li><strong>Home page addresses:</strong> many legitimate URLs are short home page addresses, which makes phishing look longer. Comparing the domain length alone gives a fairer picture.</li>
+          <li><strong>HTTPS:</strong> the legitimate list contains many older <code>http://</code> addresses, so its HTTPS figure is lower than on the real web today.</li>
+          <li><strong>The word "booking":</strong> some matches use the ordinary word "booking" (for example in general travel scams) rather than copying Booking.com directly.</li>
+          <li><strong>Few legitimate booking URLs:</strong> the legitimate data contains almost no real booking-site links, so booking phishing is compared with legitimate URLs in general.</li>
+          <li><strong>No dates:</strong> the phishing lists do not say when each link was found, so the trend chart (Figure 7) uses published APWG figures instead of my own data.</li>
+          <li><strong>A snapshot in time:</strong> phishing lists change every day. These results describe the data downloaded on 16 December 2026.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+  <!-- I load the chart library (a local copy, so it works offline), then my
+       results file, then the code that draws the charts and fills in the numbers. -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="data/results/website_data.js"></script>
+  <script src="data/external/apwg_quarterly_phishing.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>

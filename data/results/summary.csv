@@ -1,0 +1,13 @@
+,Legitimate,All phishing,Booking phishing
+Number of URLs,98544.0,805661.0,674.0
+Average URL length (characters),28.5,81.9,84.6
+Median URL length,25.0,54.0,68.0
+Average domain (host) length,16.8,24.2,27.8
+% using HTTPS (where scheme shown),34.9,77.0,80.4
+% with the scheme shown,100.0,100.0,100.0
+Average number of subdomains,0.86,0.8,1.06
+% with a hyphen in the domain,10.6,36.6,66.5
+% with digits in the domain,1.9,32.8,49.7
+% using an IP address,0.0,1.1,0.0
+% with an @ symbol,0.0,1.9,0.6
+% with at least one suspicious keyword,0.2,24.8,67.1

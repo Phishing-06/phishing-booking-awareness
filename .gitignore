@@ -1,0 +1,6 @@
+# I keep these out of GitHub: the local Python copy and temporary files.
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/clean/clean_urls.csv.gz
+data/raw/legitimate/*.csv

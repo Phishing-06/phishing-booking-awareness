@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A research and awareness website about phishing scams that impersonate online booking services.">
+  <title>Home | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- ===== Hero: I use this to explain the whole project in a few lines ===== -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Cybersecurity research project</p>
+        <h1 id="hero-heading">Phishing Threats Impersonating Online Booking Services</h1>
+        <p class="lead">
+          People use online booking platforms every day for hotels, travel and events.
+          Criminals copy these platforms with fake websites and fraudulent links to steal
+          personal and payment details. This website presents my analysis of publicly
+          available phishing data and gives practical advice on how to stay safe.
+        </p>
+      </section>
+
+      <!-- ===== Headline numbers: charts.js fills these from my results file ===== -->
+      <section aria-labelledby="headline-heading">
+        <h2 id="headline-heading">What the data shows</h2>
+        <p>I analysed <span data-stat="total_clean">over 900,000</span> real URLs from public phishing and legitimate datasets.</p>
+        <div class="stat-grid" id="home-stats"></div>
+        <p><a class="card-link" href="data.html">See all the charts &rarr;</a></p>
+      </section>
+
+      <!-- ===== Project aim ===== -->
+      <section aria-labelledby="aim-heading">
+        <h2 id="aim-heading">Project aim</h2>
+        <p>
+          My aim is to help users understand common phishing threats, recognise suspicious
+          links and improve their awareness of online booking scams, by combining data
+          analysis and safety guidance in one place.
+        </p>
+      </section>
+
+      <!-- ===== Objectives: I copied these from my project definition form ===== -->
+      <section aria-labelledby="objectives-heading">
+        <h2 id="objectives-heading">Project objectives</h2>
+        <ol>
+          <li>Investigate publicly available phishing data relating to online booking services, identify suitable phishing and legitimate URL datasets, and document any limitations.</li>
+          <li>Analyse the data to identify common patterns and characteristics of phishing URLs that impersonate booking services.</li>
+          <li>Develop a website that presents the findings through charts and visualisations, alongside information and safety advice.</li>
+          <li>Test and evaluate the website through user feedback, and compare my findings with existing research.</li>
+        </ol>
+      </section>
+
+      <!-- ===== Site sections: I link to each main page from here ===== -->
+      <section aria-labelledby="sections-heading">
+        <h2 id="sections-heading">Explore the website</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Data &amp; Findings</h3>
+            <p>Charts and visualisations showing patterns and trends in booking-related phishing.</p>
+            <a class="card-link" href="data.html">View findings &rarr;</a>
+          </article>
+          <article class="card warning">
+            <h3>Scam Examples</h3>
+            <p>Real-world campaigns that have impersonated booking platforms, and how they work.</p>
+            <a class="card-link" href="examples.html">See examples &rarr;</a>
+          </article>
+          <article class="card">
+            <h3>URL Analysis</h3>
+            <p>How a web address is built and which features can reveal a fake booking link.</p>
+            <a class="card-link" href="url-analysis.html">Learn the signs &rarr;</a>
+          </article>
+          <article class="card safe">
+            <h3>Safety Tips</h3>
+            <p>Simple steps customers and businesses can take to book safely online.</p>
+            <a class="card-link" href="safety.html">Stay safe &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+  <!-- I load the chart library (a local copy, so it works offline), then my
+       results file, then the code that draws the charts and fills in the numbers. -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="data/results/website_data.js"></script>
+  <script src="data/external/apwg_quarterly_phishing.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>

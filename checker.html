@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  checker.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paste a link to see which phishing warning signs it shows, based on my analysis of real phishing URLs.">
+  <title>URL Checker | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>URL Checker</h1>
+        <p>
+          Paste a link from an email or message to see which warning signs it shows. The checks
+          are based on what I found in my analysis of over 800,000 real phishing URLs.
+        </p>
+      </div>
+
+      <!-- ===== Checker form: js/checker.js reads the link and shows the result ===== -->
+      <section aria-labelledby="checker-heading">
+        <h2 id="checker-heading">Check a link</h2>
+        <form class="checker-form" id="checker-form" novalidate>
+          <label for="url-input" class="visually-hidden">Web address to check</label>
+          <input id="url-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="Paste a link, for example https://www.booking.com/hotel/...">
+          <button class="btn" type="submit">Check link</button>
+        </form>
+
+        <p class="data-note">Try an example (made-up links, safe to test):</p>
+        <div class="chip-row">
+          <button type="button" class="chip example" data-url="https://www.booking.com/hotel/gb/example-hotel.html">Real-looking Booking.com link</button>
+          <button type="button" class="chip example" data-url="https://booking.com-guest-confirm.example-stay.xyz/reservation/login">Fake booking link</button>
+          <button type="button" class="chip example" data-url="http://airbnb.rooms-2024-checkin.live/confirm?id=48213">Fake Airbnb link</button>
+        </div>
+
+        <div id="checker-result" aria-live="polite"></div>
+
+        <div class="notice">
+          <strong>Your privacy:</strong> the check runs only inside your browser. The link you type is
+          never sent anywhere and the checker never opens it.
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> this checker points out warning signs. It <strong>cannot prove</strong>
+          that a link is safe. If a message asks you to confirm a booking or enter card details, go to the
+          booking website or app yourself instead of clicking. See the <a href="safety.html">safety tips</a>.
+        </div>
+      </section>
+
+      <!-- ===== How it works: I explain each rule and where it comes from ===== -->
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading">How the checker works</h2>
+        <p>Each check comes from a pattern in my data (see <a href="data.html">Data &amp; Findings</a>):</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Check</th><th>Why it matters (from my analysis)</th><th>Weight</th></tr></thead>
+            <tbody>
+              <tr><td>Booking brand used on a domain the brand does not own</td><td>All 674 booking phishing URLs in my data did this</td><td>High</td></tr>
+              <tr><td>IP address instead of a name</td><td>1.1% of phishing URLs, and 0.0% of my legitimate URLs</td><td>High</td></tr>
+              <tr><td>@ symbol in the link</td><td>Can hide the real destination; 1.9% of phishing URLs and 0.0% of legitimate ones</td><td>High</td></tr>
+              <tr><td>Hyphen in the domain</td><td>66.5% of booking phishing domains, compared with 10.6% of legitimate ones</td><td>Medium</td></tr>
+              <tr><td>Digits in the domain</td><td>49.7% of booking phishing domains, compared with 1.9% of legitimate ones</td><td>Medium</td></tr>
+              <tr><td>Suspicious words such as login, confirm or reservation</td><td>Found in many phishing URLs but almost no legitimate ones</td><td>Medium</td></tr>
+              <tr><td>Special letters (punycode, starting xn--)</td><td>Can make a fake name look like a real one</td><td>Medium</td></tr>
+              <tr><td>Domain ending common in phishing (.xyz, .live, .top and others)</td><td>These endings were common in phishing but not in legitimate URLs</td><td>Low</td></tr>
+              <tr><td>Very long link (over 75 characters)</td><td>Phishing URLs were about three times longer on average</td><td>Low</td></tr>
+              <tr><td>No HTTPS</td><td>The connection is not encrypted. But HTTPS does not prove safety: 77% of phishing used it</td><td>Low</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="data-note">Limitation: the checker uses simple rules, not a trained model. A well-made fake link can show no warning signs, and some real links (for example, with hyphens) can show one or two.</p>
+      </section>
+
+      <script src="js/checker.js"></script>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+step,reason,phishing_rows,legitimate_rows,total_rows
+0. Start,All rows as downloaded,805954,100000,905954
+1. Empty lines,Removed lines with no text,805954,100000,905954
+2. Unusable entries,Not a valid http/https web address,805950,100000,905950
+3. Duplicates,Same URL repeated in the same group,805661,98544,904205
+4. Conflicting labels,URL was in both the phishing and the legitimate lists,805661,98544,904205

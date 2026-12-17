@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+  about.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About this final-year project, its methodology, timeline and references.">
+  <title>About | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>About this Project</h1>
+        <p>
+          This website is the deliverable for my final-year individual project. It combines
+          data analysis with safety awareness, focusing specifically on phishing scams that
+          impersonate online booking services.
+        </p>
+      </div>
+
+      <!-- ===== Methodology summary: I will refine this after my supervisor's feedback ===== -->
+      <section aria-labelledby="method-heading">
+        <h2 id="method-heading">Methodology (early outline)</h2>
+        <ol>
+          <li><strong>Data collection:</strong> phishing URLs from Phishing.Database and OpenPhish, and labelled phishing and legitimate URLs from Dam and Tran (2025), downloaded on 16 December 2026.</li>
+          <li><strong>Cleaning and analysis:</strong> remove empty, broken and duplicate URLs with Python, then measure length, domain, keyword and HTTPS features and compare the groups. The code is in the <code>notebooks</code> and <code>analysis</code> folders.</li>
+          <li><strong>Development:</strong> build this website with HTML, CSS and JavaScript, using a chart library for the visualisations.</li>
+          <li><strong>Evaluation:</strong> test the site with users through a feedback questionnaire, and compare my findings with existing research.</li>
+        </ol>
+      </section>
+
+      <!-- ===== Timeline: I copied the milestones from my project plan ===== -->
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Project timeline</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Milestone</th></tr></thead>
+            <tbody>
+              <tr><td>13 Dec 2026</td><td>Term 1 report draft and basic website prototype</td></tr>
+              <tr><td>27 Dec 2026</td><td>Data collected and analysed; first charts; Term 1 report submitted</td></tr>
+              <tr><td>10 Jan 2027</td><td>Real charts on the website; Examples and URL Analysis pages</td></tr>
+              <tr><td>24 Jan 2027</td><td>All pages finished and mobile-friendly; functional testing</td></tr>
+              <tr><td>7 Feb 2027</td><td>Poster; feedback questionnaire; user testing started</td></tr>
+              <tr><td>21 Mar 2027</td><td>Optional URL checker</td></tr>
+              <tr><td>25 Apr 2027</td><td>Final report and GitHub link submitted</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Key references in Harvard style ===== -->
+      <section aria-labelledby="refs-heading">
+        <h2 id="refs-heading">Key references</h2>
+        <ul class="references">
+          <li>Althobaiti, K., Meng, N. and Vaniea, K. (2021) 'I don't need an expert! Making URL phishing features human comprehensible', in <em>Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems</em>. New York: ACM, pp. 1–17.</li>
+          <li>Anti-Phishing Working Group (2023&ndash;2026) <em>Phishing Activity Trends Reports</em>, Q1 2023 to Q2 2026. Available at: https://apwg.org/trendsreports/</li>
+          <li>Bell, S. and Komisarczuk, P. (2020) 'An analysis of phishing blacklists: Google Safe Browsing, OpenPhish, and PhishTank', in <em>Proceedings of ACSW '20</em>. Melbourne: ACM, pp. 1–11.</li>
+          <li>Dam, M.L. and Tran, C.H. (2025) 'A feature-engineered dataset of benign and phishing URLs for machine learning and large language models evaluation', <em>Data in Brief</em>, 63, 112162.</li>
+          <li>Guez, S. (2023) <em>Unmasking a sophisticated phishing campaign that targets hotel guests</em>. Akamai Security Research.</li>
+          <li>Krebs, B. (2024) <em>Booking.com phishers may leave you with reservations</em>. Krebs on Security.</li>
+          <li>Microsoft Threat Intelligence (2025) <em>Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware</em>. Microsoft Security Blog.</li>
+          <li>Reynolds, J. et al. (2020) 'Measuring identity confusion with uniform resource locators', in <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>. New York: ACM, pp. 1–12.</li>
+          <li>Sahingoz, O.K., Buber, E., Demir, O. and Diri, B. (2019) 'Machine learning based phishing detection from URLs', <em>Expert Systems with Applications</em>, 117, pp. 345–357.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  url-analysis.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How web addresses are structured and which URL features can reveal a phishing site.">
+  <title>URL Analysis | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>URL Analysis</h1>
+        <p>
+          Many phishing links can be spotted by reading the web address carefully. This page
+          explains how a URL is built and which features my analysis will measure.
+        </p>
+      </div>
+
+      <!-- ===== URL anatomy: I made up this example address for illustration only ===== -->
+      <section aria-labelledby="anatomy-heading">
+        <h2 id="anatomy-heading">Anatomy of a suspicious URL</h2>
+        <p>The example below is invented for illustration. The real brand name appears only in the subdomain, while the actual domain belongs to someone else.</p>
+        <div class="url-anatomy" aria-label="Example URL split into parts">
+          <span class="part protocol">https://</span><span class="part subdomain">booking.com-guest-verify.</span><span class="part domain">example-secure.net</span><span class="part path">/reservation/confirm?id=48213</span>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="protocol">Protocol</span>
+          <span class="subdomain">Subdomain (brand name hidden here)</span>
+          <span class="domain">Real domain (who actually owns the site)</span>
+          <span class="path">Path and parameters</span>
+        </div>
+        <div class="notice">
+          <strong>Key point:</strong> the part that matters most is the domain just before the first single "/".
+          In this example the site belongs to <em>example-secure.net</em>, not Booking.com.
+        </div>
+      </section>
+
+      <!-- ===== Features: I based this list on Althobaiti et al. (2019; 2021) and Sahingoz et al. (2019) ===== -->
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">URL features I will analyse</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Why it can indicate phishing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Brand name in the subdomain or path</td><td>Makes the link look official while the real domain is different.</td></tr>
+              <tr><td>Long URL length</td><td>Long addresses can hide the real domain from the user.</td></tr>
+              <tr><td>Hyphens in the domain</td><td>Often used to build lookalike names such as "brand-secure-login".</td></tr>
+              <tr><td>Many subdomains (dots)</td><td>Pushes the real domain out of view, especially on phones.</td></tr>
+              <tr><td>IP address instead of a name</td><td>Legitimate booking sites rarely use raw IP addresses.</td></tr>
+              <tr><td>Misspelt brand names</td><td>Small changes, such as swapped or extra letters, can trick users (Reynolds et al., 2020).</td></tr>
+              <tr><td>Unusual domain ending (TLD)</td><td>Some low-cost endings are used more often for phishing.</td></tr>
+              <tr><td>Use of HTTPS</td><td>Many users wrongly trust the padlock (Reynolds et al., 2020). My results below show that most phishing URLs use HTTPS too.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Results: charts.js fills this table from my results file ===== -->
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">My results</h2>
+        <p>This table shows how often each warning sign appeared in the three groups of URLs I analysed. See the <a href="data.html">Data &amp; Findings</a> page for the charts.</p>
+        <div class="table-wrap" id="signs-table"></div>
+        <div class="notice">
+          <strong>What this means for you:</strong> no single sign proves a link is fake. But a link with a
+          brand name outside the main domain, hyphens or numbers in the domain, an unusual ending, or words like
+          "login", "confirm" or "reservation" deserves a closer look. The padlock (HTTPS) does <strong>not</strong>
+          mean a site is safe.
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+  <!-- I load the chart library (a local copy, so it works offline), then my
+       results file, then the code that draws the charts and fills in the numbers. -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="data/results/website_data.js"></script>
+  <script src="data/external/apwg_quarterly_phishing.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>

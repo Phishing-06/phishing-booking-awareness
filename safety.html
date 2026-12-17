@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  safety.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical advice for customers and businesses to avoid booking-related phishing.">
+  <title>Safety Tips | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>Safety Tips</h1>
+        <p>
+          Simple habits can protect you from most booking scams. I have grouped the advice
+          for customers and for businesses that use booking platforms.
+        </p>
+      </div>
+
+      <!-- ===== Customer advice ===== -->
+      <section aria-labelledby="customers-heading">
+        <h2 id="customers-heading">For customers</h2>
+        <div class="grid">
+          <article class="card safe">
+            <h3>Go to the site yourself</h3>
+            <p>Type the booking website's address or use the official app, instead of clicking links in emails or messages.</p>
+          </article>
+          <article class="card safe">
+            <h3>Check the real domain</h3>
+            <p>Read the address carefully. The brand name should be the main domain, not hidden in a longer address.</p>
+          </article>
+          <article class="card warning">
+            <h3>Be wary of urgency</h3>
+            <p>Messages saying your booking will be cancelled unless you act now are a common pressure tactic.</p>
+          </article>
+          <article class="card warning">
+            <h3>Never re-enter card details by link</h3>
+            <p>If you are asked to "verify" payment through a link, contact the hotel or platform directly using details you already trust.</p>
+          </article>
+          <article class="card safe">
+            <h3>Pay through the platform</h3>
+            <p>Avoid bank transfers to unknown accounts. Card payments made through the official platform usually give more protection.</p>
+          </article>
+          <article class="card safe">
+            <h3>Report it</h3>
+            <p>In the UK, forward suspicious emails to report@phishing.gov.uk and report fraud to Action Fraud.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Business advice ===== -->
+      <section aria-labelledby="business-heading">
+        <h2 id="business-heading">For businesses</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Train staff</h3>
+            <p>Hotel and reception staff are often targeted first. Regular awareness training helps them spot fake platform emails.</p>
+          </article>
+          <article class="card">
+            <h3>Use multi-factor authentication</h3>
+            <p>Protect booking-platform accounts with MFA so stolen passwords alone cannot be used to message guests.</p>
+          </article>
+          <article class="card">
+            <h3>Tell guests what you will never ask</h3>
+            <p>State clearly that you will never request card details through a chat message or link.</p>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+</body>
+</html>

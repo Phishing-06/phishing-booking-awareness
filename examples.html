@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  examples.html
+  I built this page as part of my final-year project prototype:
+  "Phishing Threats Impersonating Online Booking Services".
+  Every page shares the same header, navigation and footer, and the same
+  stylesheet (css/style.css) so the site looks consistent.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- I added the viewport tag so the layout scales properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-world phishing campaigns that impersonated online booking platforms.">
+  <title>Scam Examples | Booking Phishing Awareness</title>
+
+  <!-- I load two Google Fonts: a serif for headings (academic feel) and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- I added a skip link so keyboard and screen-reader users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: I keep this identical on every page ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <span>Cybersecurity Research &amp; Awareness</span>
+        Phishing Threats in Online Booking
+      </a>
+
+      <!-- I only show this button on small screens (see the media query in style.css) -->
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="data.html">Data &amp; Findings</a></li>
+          <li><a href="examples.html">Scam Examples</a></li>
+          <li><a href="url-analysis.html">URL Analysis</a></li>
+          <li><a href="safety.html">Safety Tips</a></li>
+          <li><a href="checker.html">URL Checker</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="page-intro">
+        <h1>Scam Examples</h1>
+        <p>
+          This page shows how booking scams work in real life. First, I summarise documented
+          campaigns from published security research. Then I show real phishing links from my
+          own data and the tricks they use.
+        </p>
+      </div>
+
+      <!-- ===== Case studies: I will expand each card with more detail and screenshots ===== -->
+      <section aria-labelledby="cases-heading">
+        <h2 id="cases-heading">Documented campaigns</h2>
+        <div class="grid">
+          <article class="card warning">
+            <h3>Fake messages to hotel guests</h3>
+            <p>Attackers sent guests messages that appeared to come from their hotel, asking them to "re-confirm" card details on a fake page.</p>
+            <p class="cite">Source: Guez (2023), Akamai Security Research.</p>
+          </article>
+          <article class="card warning">
+            <h3>Attacks on hotel staff</h3>
+            <p>Emails pretending to be from Booking.com targeted hospitality staff and delivered credential-stealing malware.</p>
+            <p class="cite">Source: Microsoft Threat Intelligence (2025).</p>
+          </article>
+          <article class="card warning">
+            <h3>Hijacked reservation messages</h3>
+            <p>Criminals used access to hotel accounts to message real guests about their real bookings, which made the scam very convincing.</p>
+            <p class="cite">Source: Krebs (2024).</p>
+          </article>
+          <article class="card warning">
+            <h3>Fake holiday deals</h3>
+            <p>Fraudsters advertised cheap holidays and accommodation that did not exist, especially during busy booking seasons.</p>
+            <p class="cite">Source: Action Fraud (2025).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Patterns: I found these five tricks again and again in my data ===== -->
+      <section aria-labelledby="patterns-heading">
+        <h2 id="patterns-heading">Five tricks found in my data</h2>
+        <p>I looked closely at the 674 booking-related phishing links in my data. These five tricks came up again and again.</p>
+        <div class="grid">
+          <article class="card warning">
+            <h3>1. Brand in the subdomain</h3>
+            <p>The brand comes first, but the real domain is something else.</p>
+            <p><code>airbnb[.]areas-flexible-city&hellip;[.]live</code></p>
+          </article>
+          <article class="card warning">
+            <h3>2. Brand mixed with other words</h3>
+            <p>The brand is joined to words such as "reservation" or a year.</p>
+            <p><code>reservation-2024airbnb[.]com</code></p>
+          </article>
+          <article class="card warning">
+            <h3>3. A fake ending after the real name</h3>
+            <p>It starts like booking.com, but the real domain is <em>com-admln.xyz</em>. Note "admln", a misspelling of "admin".</p>
+            <p><code>booking[.]com-admln[.]xyz</code></p>
+          </article>
+          <article class="card warning">
+            <h3>4. Unusual domain endings</h3>
+            <p>Endings such as .live, .xyz, .homes, .buzz and .cloud are cheap and easy to register.</p>
+            <p><code>f4ac374a-airbnb[.]tripstay[.]cloud</code></p>
+          </article>
+          <article class="card warning">
+            <h3>5. Login and sign-in pages</h3>
+            <p>Many links lead to fake "sign-in" or "login" pages to steal passwords.</p>
+            <p><code>login-booking-admin-hotels-2fa[.]buzz</code></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Real examples: charts.js fills this list from my results file ===== -->
+      <section aria-labelledby="real-heading">
+        <h2 id="real-heading">Real phishing links from my data</h2>
+        <div class="notice">
+          <strong>These links are real and dangerous.</strong> I have "defanged" them, so they cannot be clicked:
+          <code>http</code> is changed to <code>hxxp</code> and every dot is changed to <code>[.]</code>. Never type them into a browser.
+        </div>
+        <div class="table-wrap" id="examples-table"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final-year individual project &middot; Phishing Threats Impersonating Online Booking Services &middot; <span id="year">2026</span></p>
+      <p>Prototype version 0.4. This site is for research and awareness only. It is not affiliated with any booking company.</p>
+    </div>
+  </footer>
+
+  <!-- I load my script at the end of the body so the page content appears first -->
+  <script src="js/main.js"></script>
+  <!-- I load the chart library (a local copy, so it works offline), then my
+       results file, then the code that draws the charts and fills in the numbers. -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="data/results/website_data.js"></script>
+  <script src="data/external/apwg_quarterly_phishing.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>
